@@ -1,0 +1,65 @@
+CREATE DATABASE IF NOT EXISTS ecomarket;
+USE ecomarket;
+
+CREATE TABLE users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    user_type ENUM('customer', 'seller') NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    seller_id INT NOT NULL,
+    product_name VARCHAR(100) NOT NULL,
+    brand VARCHAR(50) NOT NULL,
+    image_url TEXT,
+    price DECIMAL(10,2) NOT NULL CHECK (price > 0),
+    stock INT NOT NULL CHECK (stock >= 0),
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (seller_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE cart (
+    cart_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(product_id) ON DELETE CASCADE,
+    UNIQUE KEY unique_cart_item (user_id, product_id)
+);
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    total_amount DECIMAL(10,2) NOT NULL CHECK (total_amount >= 0),
+    status ENUM('pending', 'shipped', 'delivered', 'cancelled') DEFAULT 'pending',
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE order_items (
+    order_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    price_at_time DECIMAL(10,2) NOT NULL CHECK (price_at_time > 0),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(product_id) ON DELETE CASCADE
+);
+
+INSERT INTO users (first_name, last_name, email, phone, password, user_type) VALUES
+('Admin', 'User', 'admin@example.com', '05000000000', 'admin123', 'seller');
+
+INSERT INTO products (seller_id, product_name, brand, image_url, price, stock, description) VALUES
+(1, 'Wireless Headphones', 'Sony', 'https://placehold.co/300x200', 1250.00, 50, 'High-quality sound with noise cancellation'),
+(1, 'Smart Watch', 'Apple', 'https://placehold.co/300x200', 2400.00, 30, 'Track your fitness and notifications'),
+(1, 'Coffee Maker', 'Philips', 'https://placehold.co/300x200', 850.00, 100, 'Brew perfect espresso every morning'),
+(1, 'Mechanical Keyboard', 'Logitech', 'https://placehold.co/300x200', 1100.00, 45, 'RGB backlit mechanical keyboard');

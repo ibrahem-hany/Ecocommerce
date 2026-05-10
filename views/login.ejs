@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div style="background: white; padding: 40px; border-radius: 10px; width: 100%; max-width: 400px;">
+        <h2 style="text-align: center; margin-bottom: 20px;">Login</h2>
+        <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+        <form method="POST" action="/login">
+            <div style="margin-bottom: 15px;">
+                <label>Email</label>
+                <input type="email" name="email" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Password</label>
+                <input type="password" name="password" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Log In</button>
+            <hr style="margin: 20px 0;">
+            <p style="text-align: center;">New here? <a href="/signup">Create an account</a></p>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

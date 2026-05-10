@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div style="background: white; padding: 40px; border-radius: 10px; width: 100%; max-width: 450px;">
+        <h2 style="text-align: center; margin-bottom: 8px;">Create Account</h2>
+        <p style="text-align: center; color: #606770; margin-bottom: 24px;">Join our marketplace</p>
+        <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+        <form method="POST" action="/signup">
+            <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                <div style="flex: 1;">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <div style="flex: 1;">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Email</label>
+                <input type="email" name="email" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Password</label>
+                <input type="password" name="password" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>User Type</label>
+                <select name="user_type" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    <option value="customer">Customer (I want to buy)</option>
+                    <option value="seller">Seller (I want to sell)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Sign Up</button>
+            <hr style="margin: 20px 0;">
+            <p style="text-align: center;">Already have an account? <a href="/login">Log In</a></p>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

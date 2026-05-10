@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<div class="container" style="max-width: 700px;">
+    <div style="background: white; border-radius: 10px; overflow: hidden;">
+        <div style="background: #1877f2; color: white; padding: 30px; text-align: center;">
+            <h2>Account Settings</h2>
+            <div style="background: rgba(255,255,255,0.2); display: inline-block; padding: 5px 15px; border-radius: 20px; margin-top: 5px;">
+                <%= user.user_type === 'seller' ? 'Seller Account' : 'Customer Account' %>
+            </div>
+        </div>
+        <div style="padding: 40px;">
+            <form method="POST" action="/profile/update">
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1;">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" value="<%= user.first_name %>" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" value="<%= user.last_name %>" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label>Email Address</label>
+                    <input type="email" name="email" value="<%= user.email %>" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" value="<%= user.phone %>" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label>New Password (Leave blank to keep current)</label>
+                    <input type="password" name="password" placeholder="••••••••" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Update Profile</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

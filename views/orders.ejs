@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <h1>My Orders</h1>
+    <div style="background: white; border-radius: 10px; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead style="background: #1877f2; color: white;">
+                <tr>
+                    <th style="padding: 15px; text-align: left;">Order ID</th>
+                    <th style="padding: 15px; text-align: left;">Date</th>
+                    <th style="padding: 15px; text-align: left;">Total Amount</th>
+                    <th style="padding: 15px; text-align: left;">Status</th>
+                    <th style="padding: 15px; text-align: left;">Items</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (orders && orders.length > 0) { %>
+                    <% orders.forEach(order => { %>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 15px;">#<%= order.order_id %></td>
+                            <td style="padding: 15px;"><%= order.order_date %></td>
+                            <td style="padding: 15px;"><%= order.total_amount %> TL</td>
+                            <td style="padding: 15px;">
+                                <span style="background: <%= order.status === 'delivered' ? '#d4edda' : '#fff3cd' %>; padding: 5px 10px; border-radius: 5px;">
+                                    <%= order.status %>
+                                </span>
+                            </td>
+                            <td style="padding: 15px;"><%= order.item_count %></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" style="padding: 40px; text-align: center;">No orders found</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
